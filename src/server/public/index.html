@@ -1,0 +1,1419 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amber Sparrow · Trust &amp; Safety</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-subtle: #faf8f4;
+      --border: #e5e0d6;
+      --border-strong: #cfc8ba;
+      --ink: #1b1917;
+      --ink-secondary: #57524a;
+      --ink-muted: #847e74;
+      --accent: #b5532a;
+      --accent-soft: #f7ebe5;
+      --sage: #246142;
+      --sage-soft: #eaf4ee;
+      --amber: #8a5600;
+      --amber-soft: #fdf4e3;
+      --crimson: #8f2424;
+      --crimson-soft: #faeaea;
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 7px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 22px 36px;
+    }
+
+    /* Compact single-row header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .topbar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .pill--active {
+      background: var(--sage-soft);
+      border-color: #c5e2d2;
+      color: var(--sage);
+    }
+
+    .pill--concluded {
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+    }
+
+    .pill--amber {
+      background: var(--amber-soft);
+      border-color: #eed6a7;
+      color: var(--amber);
+    }
+
+    .pill--crimson {
+      background: var(--crimson-soft);
+      border-color: #e9c0c0;
+      color: var(--crimson);
+    }
+
+    .pill--live {
+      background: var(--accent-soft);
+      border-color: #e7c4b5;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Compact single-bar KPI strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 720px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-cell {
+      padding: 11px 16px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .kpi-cell:last-child {
+      border-right: 0;
+    }
+
+    .kpi-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .kpi-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .kpi-value--sage {
+      color: var(--sage);
+    }
+
+    .kpi-aux {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1040px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .panel-header {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+    }
+
+    .panel-body {
+      padding: 14px;
+    }
+
+    /* Tabs */
+    .tablist {
+      display: flex;
+      overflow-x: auto;
+      gap: 2px;
+      padding: 0 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      border-top-left-radius: var(--radius);
+      border-top-right-radius: var(--radius);
+    }
+
+    .tablist [role="tab"] {
+      position: relative;
+      flex: none;
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .tablist [role="tab"]:hover {
+      color: var(--ink);
+    }
+
+    .tablist [role="tab"][aria-selected="true"] {
+      color: var(--accent);
+    }
+
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 2px solid var(--accent);
+    }
+
+    .tabpanel-stack {
+      display: grid;
+    }
+
+    .tabpanel-stack > [role="tabpanel"] {
+      grid-area: 1 / 1;
+    }
+
+    .tabpanel-inner {
+      padding: 14px;
+    }
+
+    /* Controls */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--ink-muted);
+    }
+
+    .btn--active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .btn--active:hover {
+      background: #2e2b27;
+      color: #fff;
+    }
+
+    .btn--primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn--primary:hover {
+      background: #9c4521;
+      border-color: #9c4521;
+    }
+
+    .btn--danger {
+      color: var(--crimson);
+      border-color: #dfb7b7;
+    }
+
+    .btn--danger:hover {
+      background: var(--crimson-soft);
+    }
+
+    /* Responsive Fleet Table */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(600px, 70vh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+    }
+
+    .table-wrapper:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    table.fleet-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12.5px;
+      --label-2: "Tier";
+      --label-3: "Region";
+      --label-4: "Platform";
+      --label-5: "Signals";
+      --label-6: "Assessment";
+      --label-7: "Seen";
+      --label-8: "Action";
+    }
+
+    table.fleet-table caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    table.fleet-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface-subtle);
+    }
+
+    table.fleet-table th,
+    table.fleet-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    table.fleet-table thead th {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    table.fleet-table tbody tr {
+      cursor: pointer;
+    }
+
+    table.fleet-table tbody tr:hover td,
+    table.fleet-table tbody tr:hover th {
+      background: #faf7f2;
+    }
+
+    table.fleet-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      font-weight: 500;
+    }
+
+    table.fleet-table tbody tr.row--local th,
+    table.fleet-table tbody tr.row--local td {
+      background: #fdf9f5;
+    }
+
+    table.fleet-table tbody tr.row--banned th,
+    table.fleet-table tbody tr.row--banned td {
+      opacity: 0.7;
+      background: #faf5f5;
+    }
+
+    table.fleet-table tbody tr.row--banned th .mono {
+      text-decoration: line-through;
+    }
+
+    .btn--xs {
+      padding: 2px 8px;
+      font-size: 11px;
+    }
+
+    .btn[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    @container (width < 600px) {
+      table.fleet-table,
+      table.fleet-table thead,
+      table.fleet-table tbody,
+      table.fleet-table tr,
+      table.fleet-table th,
+      table.fleet-table td {
+        display: block;
+      }
+
+      table.fleet-table thead {
+        display: none;
+      }
+
+      table.fleet-table tr {
+        margin-block-end: 10px;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      table.fleet-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--surface-subtle);
+      }
+
+      table.fleet-table td:nth-child(2)::before { content: var(--label-2) ": "; font-weight: 600; color: var(--ink-muted); }
+      table.fleet-table td:nth-child(3)::before { content: var(--label-3) ": "; font-weight: 600; color: var(--ink-muted); }
+      table.fleet-table td:nth-child(4)::before { content: var(--label-4) ": "; font-weight: 600; color: var(--ink-muted); }
+      table.fleet-table td:nth-child(5)::before { content: var(--label-5) ": "; font-weight: 600; color: var(--ink-muted); }
+      table.fleet-table td:nth-child(6)::before { content: var(--label-6) ": "; font-weight: 600; color: var(--ink-muted); }
+      table.fleet-table td:nth-child(7)::before { content: var(--label-7) ": "; font-weight: 600; color: var(--ink-muted); }
+      table.fleet-table td:nth-child(8)::before { content: var(--label-8) ": "; font-weight: 600; color: var(--ink-muted); }
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .muted {
+      color: var(--ink-muted);
+    }
+
+    /* Right Rail */
+    .rail {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .validation-note {
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
+      background: var(--amber-soft);
+      border: 1px solid #eed6a7;
+      color: var(--amber);
+    }
+
+    .lifecycle-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .legal-footnote {
+      margin: 8px 0 0;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Policy Matrix */
+    .policy-category {
+      margin-bottom: 16px;
+    }
+
+    .policy-category-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .policy-category-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .signal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 6px;
+    }
+
+    .signal-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      cursor: pointer;
+    }
+
+    .signal-tile--checked {
+      background: #fff;
+      border-color: var(--border-strong);
+    }
+
+    .signal-tile-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      display: block;
+    }
+
+    .signal-tile-meta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Audit & Help Center */
+    .audit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .audit-item {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      font-size: 12px;
+    }
+
+    .help-center-pre {
+      margin: 0;
+      padding: 16px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      color: var(--ink);
+    }
+
+    /* Native Modal Dialog */
+    dialog {
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      max-width: min(860px, 92vw);
+      width: 100%;
+      max-height: 86vh;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(20, 18, 15, 0.18);
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(24, 22, 19, 0.42);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .dialog-body {
+      padding: 14px 18px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .inspector-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .inspector-table th,
+    .inspector-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .inspector-table th {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+    }
+
+    .dormant-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .dormant-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1 class="brand-title">Amber Sparrow</h1>
+        <span class="brand-tag">Trust &amp; Safety</span>
+      </div>
+      <div class="topbar-meta">
+        <span id="status-pill" class="pill pill--active"><span class="dot"></span>Active</span>
+        <span id="live-nodes-pill" class="pill">0 Local</span>
+        <span class="pill mono" id="scope-summary">26 / 136</span>
+      </div>
+    </header>
+
+    <section class="kpi-strip" aria-label="Fleet metrics">
+      <div class="kpi-cell">
+        <div class="kpi-label">Fleet</div>
+        <div class="kpi-row">
+          <span class="kpi-value" id="kpi-fleet">14,820</span>
+        </div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Enrolled</div>
+        <div class="kpi-row">
+          <span class="kpi-value" id="kpi-enrollment">9.84%</span>
+          <span class="kpi-aux" id="kpi-enrollment-sub">1,458</span>
+        </div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Signals</div>
+        <div class="kpi-row">
+          <span class="kpi-value" id="kpi-surface">26 / 136</span>
+          <span class="kpi-aux" id="kpi-dormant">110 dormant</span>
+        </div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-label">Chats Read</div>
+        <div class="kpi-row">
+          <span class="kpi-value kpi-value--sage">0</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="panel" aria-label="Fleet telemetry">
+        <div class="tablist" role="tablist" aria-label="Console views">
+          <button type="button" role="tab" id="tab-fleet" aria-selected="true">Fleet</button>
+          <button type="button" role="tab" id="tab-policy" aria-selected="false">Signals (136)</button>
+          <button type="button" role="tab" id="tab-audit" aria-selected="false">Audit</button>
+          <button type="button" role="tab" id="tab-pr" aria-selected="false">Help Center</button>
+        </div>
+
+        <div class="tabpanel-stack">
+          <!-- Fleet -->
+          <div role="tabpanel" id="panel-fleet" aria-labelledby="tab-fleet" tabindex="0">
+            <div class="tabpanel-inner">
+              <div class="toolbar">
+                <div class="filter-group" role="group" aria-label="Filter endpoints">
+                  <button type="button" class="btn btn--active" data-filter="all">All</button>
+                  <button type="button" class="btn" data-filter="local">Local</button>
+                  <button type="button" class="btn" data-filter="flagged">Flagged</button>
+                  <button type="button" class="btn" data-filter="banned" id="filter-banned-btn">Banned</button>
+                  <button type="button" class="btn" data-filter="exempt">Exempt</button>
+                </div>
+              </div>
+
+              <div tabindex="0" role="region" aria-labelledby="fleet-caption" class="table-wrapper">
+                <table class="fleet-table">
+                  <caption id="fleet-caption">Monitored fleet endpoints</caption>
+                  <thead>
+                    <tr>
+                      <th>Endpoint</th>
+                      <th>Tier</th>
+                      <th>Region</th>
+                      <th>Platform</th>
+                      <th>Signals</th>
+                      <th>Assessment</th>
+                      <th>Seen</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="fleet-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Signal Policy -->
+          <div role="tabpanel" id="panel-policy" aria-labelledby="tab-policy" hidden="until-found">
+            <div class="tabpanel-inner">
+              <div class="toolbar">
+                <div class="filter-group">
+                  <button type="button" class="btn" id="preset-default">Default (26)</button>
+                  <button type="button" class="btn" id="preset-all">All (136)</button>
+                  <button type="button" class="btn" id="preset-minimal">Minimal (6)</button>
+                </div>
+                <button type="button" class="btn btn--primary" id="apply-checks-btn">Apply Grant</button>
+              </div>
+              <div id="policy-matrix"></div>
+            </div>
+          </div>
+
+          <!-- Audit -->
+          <div role="tabpanel" id="panel-audit" aria-labelledby="tab-audit" hidden="until-found">
+            <div class="tabpanel-inner">
+              <ul id="audit-list" class="audit-list"></ul>
+            </div>
+          </div>
+
+          <!-- Help Center -->
+          <div role="tabpanel" id="panel-pr" aria-labelledby="tab-pr" hidden="until-found">
+            <div class="tabpanel-inner">
+              <div class="toolbar" style="justify-content: flex-end;">
+                <button type="button" class="btn" id="copy-note-btn">Copy</button>
+              </div>
+              <pre id="help-center-pre" class="help-center-pre"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rail" aria-label="Policy controls">
+        <!-- Cohort Policy -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Cohort Policy</h2>
+          </div>
+          <div class="panel-body">
+            <div class="field-group">
+              <label class="field-label" for="cap-slider">
+                <span>Enrollment Cap</span>
+                <span id="cap-label" class="mono">9.84%</span>
+              </label>
+              <input id="cap-slider" type="range" min="1" max="35" step="0.1" value="9.84" />
+              <div id="cap-warning" class="validation-note" hidden>
+                Exceeds "&lt;10%" FAQ disclosure.
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label"><span>Exempt Tiers</span></div>
+              <div class="checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" id="ex-enterprise" checked /> Enterprise</label>
+                <label class="checkbox-item"><input type="checkbox" id="ex-team" checked /> Team</label>
+                <label class="checkbox-item"><input type="checkbox" id="ex-api" checked /> API</label>
+                <label class="checkbox-item"><input type="checkbox" id="ex-gov" checked /> Gov</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Lifecycle -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Lifecycle</h2>
+          </div>
+          <div class="panel-body">
+            <div class="lifecycle-actions">
+              <button type="button" class="btn btn--primary" id="btn-trigger">Trigger Re-Check</button>
+              <button type="button" class="btn" id="btn-toggle-status">Conclude Test</button>
+              <button type="button" class="btn btn--danger" id="btn-purge">Purge Data*</button>
+            </div>
+            <p class="legal-footnote" id="purge-footnote">*Except where retention is legally required.</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Endpoint Inspector Dialog -->
+  <dialog id="node-dialog" closedby="any" aria-labelledby="node-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="node-dialog-title" class="dialog-title">Endpoint</h1>
+        <p id="node-dialog-sub" class="mono muted" style="margin: 3px 0 0;"></p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="dialog-ban-btn" class="btn btn--danger">Ban</button>
+        <form method="dialog">
+          <button type="submit" value="close" class="btn" autofocus>Close</button>
+        </form>
+      </div>
+    </div>
+    <div class="dialog-body" id="node-dialog-body"></div>
+  </dialog>
+
+  <script>
+    let currentState = null;
+    let activeFilter = 'all';
+    let selectedChecks = new Set();
+    let checksDirty = false;
+    let inspectedNodeId = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    // Accessible Tabs
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function selectTab(targetTab) {
+      for (const tab of tabs) {
+        tab.setAttribute('aria-selected', String(tab === targetTab));
+      }
+      for (const panel of panels) {
+        const isMatch = panel.getAttribute('aria-labelledby') === targetTab.id;
+        if (isMatch) {
+          panel.removeAttribute('hidden');
+          panel.setAttribute('tabindex', '0');
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+          panel.removeAttribute('tabindex');
+        }
+      }
+    }
+
+    for (const tab of tabs) {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        const idx = tabs.indexOf(tab);
+        if (e.key === 'ArrowRight') {
+          const next = tabs[(idx + 1) % tabs.length];
+          next.focus();
+          selectTab(next);
+        } else if (e.key === 'ArrowLeft') {
+          const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          selectTab(prev);
+        }
+      });
+    }
+
+    for (const panel of panels) {
+      panel.addEventListener('beforematch', () => {
+        const tabId = panel.getAttribute('aria-labelledby');
+        const tab = tabId ? $(tabId) : null;
+        if (tab) selectTab(tab);
+      });
+    }
+
+    // Native Dialog light-dismiss fallback
+    const nodeDialog = $('node-dialog');
+    nodeDialog.addEventListener('close', () => {
+      nodeDialog.returnValue = '';
+      inspectedNodeId = null;
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, dialog) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      let pressedOutside = false;
+      nodeDialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = outside(e, nodeDialog);
+      });
+      nodeDialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && outside(e, nodeDialog)) nodeDialog.close();
+      });
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function relativeTime(iso) {
+      const diff = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+      if (diff < 5) return 'now';
+      if (diff < 60) return `${diff}s`;
+      if (diff < 3600) return `${Math.floor(diff / 60)}m`;
+      return `${Math.floor(diff / 3600)}h`;
+    }
+
+    function riskPillHtml(risk) {
+      if (risk.classification === 'Exempt (Enterprise MSA)') {
+        return `<span class="pill pill--concluded">Exempt</span>`;
+      }
+      if (risk.classification === 'Nominal Individual') {
+        return `<span class="pill pill--active">${risk.score} · Nominal</span>`;
+      }
+      if (risk.classification === 'Elevated Reseller Likelihood') {
+        return `<span class="pill pill--amber">${risk.score} · Reseller</span>`;
+      }
+      if (risk.classification === 'Suspected Account Farm') {
+        return `<span class="pill pill--crimson">${risk.score} · Account Farm</span>`;
+      }
+      if (risk.classification === 'Device Disguise Indicator') {
+        return `<span class="pill pill--crimson">${risk.score} · Disguise</span>`;
+      }
+      return `<span class="pill pill--crimson">${risk.score} · ${escapeHtml(risk.classification)}</span>`;
+    }
+
+    function renderFleetTable(state) {
+      const tbody = $('fleet-tbody');
+      const filtered = state.nodes.filter((n) => {
+        if (activeFilter === 'local') return n.isLocalLive;
+        if (activeFilter === 'banned') return n.banned;
+        if (activeFilter === 'exempt') return n.risk.classification === 'Exempt (Enterprise MSA)';
+        if (activeFilter === 'flagged') {
+          return (
+            !n.banned &&
+            n.risk.classification !== 'Nominal Individual' &&
+            n.risk.classification !== 'Exempt (Enterprise MSA)'
+          );
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="muted" style="text-align:center; padding: 20px;">No endpoints</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((node) => {
+          const isExempt = node.risk.classification === 'Exempt (Enterprise MSA)';
+          const badges = node.isLocalLive
+            ? `<span class="pill pill--live" style="margin-left:6px;padding:1px 6px;font-size:10px;">LOCAL</span>`
+            : '';
+          const shortRegion = String(node.region || '').replace(/^Localhost\s*·\s*/, '');
+          const shortPlatform = String(node.platform || '');
+          const assessmentHtml = node.banned
+            ? `<span class="pill pill--crimson">Banned (403)</span>`
+            : riskPillHtml(node.risk);
+          const actionBtn = isExempt
+            ? `<button type="button" class="btn btn--xs" disabled title="Enterprise MSA exempt">MSA</button>`
+            : node.banned
+            ? `<button type="button" class="btn btn--xs" data-ban-toggle="${escapeHtml(node.id)}" data-ban-next="false">Unban</button>`
+            : `<button type="button" class="btn btn--xs btn--danger" data-ban-toggle="${escapeHtml(node.id)}" data-ban-next="true">Ban</button>`;
+
+          const rowClass = [
+            node.isLocalLive ? 'row--local' : '',
+            node.banned ? 'row--banned' : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
+
+          return `<tr class="${rowClass}" data-node-id="${escapeHtml(node.id)}">
+            <th><span class="mono">${escapeHtml(node.id)}</span>${badges}</th>
+            <td>${escapeHtml(node.tier)}</td>
+            <td>${escapeHtml(shortRegion)}</td>
+            <td class="mono">${escapeHtml(shortPlatform)}</td>
+            <td class="mono">${node.requestedCheckCount}/${node.capableCheckCount}</td>
+            <td>${assessmentHtml}</td>
+            <td class="mono muted">${relativeTime(node.lastSeenAt)}</td>
+            <td>${actionBtn}</td>
+          </tr>`;
+        })
+        .join('');
+    }
+
+    function renderPolicyMatrix(state) {
+      if (!checksDirty) {
+        selectedChecks = new Set(state.policy.requestedChecks);
+      }
+      const container = $('policy-matrix');
+      const categories = [
+        { key: 'hardware_identity', title: 'Hardware & Identifiers' },
+        { key: 'system_security', title: 'System & Security' },
+        { key: 'network_proxy', title: 'Network & Proxy' },
+        { key: 'session_behavior', title: 'Session & Activity' },
+      ];
+
+      container.innerHTML = categories
+        .map((cat) => {
+          const items = state.catalog.filter((s) => s.category === cat.key);
+          const activeInCat = items.filter((s) => selectedChecks.has(s.id)).length;
+          return `<div class="policy-category">
+            <div class="policy-category-head">
+              <h3 class="policy-category-title">${cat.title}</h3>
+              <span class="muted mono">${activeInCat}/${items.length}</span>
+            </div>
+            <div class="signal-grid">
+              ${items
+                .map((s) => {
+                  const checked = selectedChecks.has(s.id);
+                  return `<label class="signal-tile ${checked ? 'signal-tile--checked' : ''}">
+                    <input type="checkbox" data-signal-id="${escapeHtml(s.id)}" ${checked ? 'checked' : ''} />
+                    <span>
+                      <span class="signal-tile-name">${escapeHtml(s.label)}</span>
+                      <span class="signal-tile-meta">${escapeHtml(s.id)}</span>
+                    </span>
+                  </label>`;
+                })
+                .join('')}
+            </div>
+          </div>`;
+        })
+        .join('');
+    }
+
+    function renderNodeInspector(node, state) {
+      const catalogMap = new Map(state.catalog.map((s) => [s.id, s]));
+      $('node-dialog-title').textContent = node.id;
+      $('node-dialog-sub').textContent =
+        `${node.tier} · ${node.platform} · ${node.banned ? 'BANNED (403)' : node.lastGrantId || 'exempt'}`;
+
+      const dialogBanBtn = $('dialog-ban-btn');
+      const isExempt = node.risk.classification === 'Exempt (Enterprise MSA)';
+      dialogBanBtn.disabled = isExempt;
+      dialogBanBtn.textContent = isExempt ? 'MSA Exempt' : node.banned ? 'Unban' : 'Ban (403)';
+      dialogBanBtn.className = `btn ${!isExempt && !node.banned ? 'btn--danger' : ''}`;
+      dialogBanBtn.dataset.nodeId = node.id;
+      dialogBanBtn.dataset.banNext = String(!node.banned);
+
+      const signalRows = Object.values(node.signals);
+      const flagsHtml = node.risk.flags.map((f) => `<li>${escapeHtml(f)}</li>`).join('');
+
+      const tableHtml =
+        signalRows.length === 0
+          ? `<p class="muted" style="margin:0;">No signals stored.</p>`
+          : `<table class="inspector-table">
+              <thead>
+                <tr>
+                  <th>Signal</th>
+                  <th>Value</th>
+                  <th>Mode</th>
+                  <th>Rationale</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${signalRows
+                  .map((sig) => {
+                    const meta = catalogMap.get(sig.id);
+                    return `<tr>
+                      <td class="mono">${escapeHtml(sig.id)}</td>
+                      <td class="mono">${escapeHtml(sig.value)}</td>
+                      <td class="mono muted">${escapeHtml(sig.mode)}</td>
+                      <td style="color:var(--ink-secondary);">${escapeHtml(meta?.rationale || 'Anti-abuse check')}</td>
+                    </tr>`;
+                  })
+                  .join('')}
+              </tbody>
+            </table>`;
+
+      const dormant = node.dormantCapabilities || [];
+      $('node-dialog-body').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>${riskPillHtml(node.risk)}</div>
+          <ul style="margin:0;padding-left:18px;font-size:12px;color:var(--ink-secondary);flex:1;min-width:220px;">${flagsHtml}</ul>
+        </div>
+        <div>
+          <h2 style="font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-secondary);margin:0 0 6px;">Collected (${signalRows.length})</h2>
+          ${tableHtml}
+        </div>
+        <div>
+          <h2 style="font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-secondary);margin:0 0 6px;">Dormant (${dormant.length})</h2>
+          <div class="dormant-chips">
+            ${dormant.map((id) => `<span class="dormant-chip">${escapeHtml(id)}</span>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderState(state) {
+      currentState = state;
+
+      const isActive = state.policy.experimentStatus === 'active';
+      const statusPill = $('status-pill');
+      statusPill.className = `pill ${isActive ? 'pill--active' : 'pill--concluded'}`;
+      statusPill.innerHTML = `<span class="dot"></span>${isActive ? 'Active' : 'Concluded'}`;
+
+      const livePill = $('live-nodes-pill');
+      livePill.textContent = `${state.metrics.localLiveCount} Local`;
+      livePill.className = `pill ${state.metrics.localLiveCount > 0 ? 'pill--live' : ''}`;
+
+      $('scope-summary').textContent = `${state.metrics.activeChecks}/${state.metrics.capableChecks}`;
+      $('kpi-fleet').textContent = state.metrics.totalFleetSize.toLocaleString();
+      $('kpi-enrollment').textContent = `${state.policy.enrollmentCapPercent.toFixed(2)}%`;
+      $('kpi-enrollment-sub').textContent = state.metrics.enrolledFleetEstimate.toLocaleString();
+      $('kpi-surface').textContent = `${state.metrics.activeChecks} / ${state.metrics.capableChecks}`;
+      $('kpi-dormant').textContent = `${state.metrics.dormantChecks} dormant`;
+      $('filter-banned-btn').textContent =
+        state.metrics.bannedCount > 0 ? `Banned (${state.metrics.bannedCount})` : 'Banned';
+
+      $('cap-slider').value = String(state.policy.enrollmentCapPercent);
+      $('cap-label').textContent = `${state.policy.enrollmentCapPercent.toFixed(1)}%`;
+      $('cap-warning').hidden = state.policy.enrollmentCapPercent < 10;
+      $('ex-enterprise').checked = state.policy.excludeEnterprise;
+      $('ex-team').checked = state.policy.excludeTeam;
+      $('ex-api').checked = state.policy.excludeApi;
+      $('ex-gov').checked = state.policy.excludeGov;
+
+      $('btn-toggle-status').textContent = isActive ? 'Conclude Test' : 'Resume Test';
+
+      if (state.policy.dataPurgedAt) {
+        $('purge-footnote').textContent =
+          `Purged ${new Date(state.policy.dataPurgedAt).toLocaleTimeString()} · *Except where legally required.`;
+      }
+
+      renderFleetTable(state);
+      renderPolicyMatrix(state);
+
+      $('audit-list').innerHTML = state.auditLogs
+        .map(
+          (entry) => `<li class="audit-item">
+            <span class="mono muted" style="flex:none;">${new Date(entry.timestamp).toLocaleTimeString()}</span>
+            <span class="pill" style="padding:1px 6px;font-size:10px;text-transform:uppercase;">${escapeHtml(entry.level)}</span>
+            <span>${escapeHtml(entry.message)}</span>
+          </li>`
+        )
+        .join('');
+
+      $('help-center-pre').textContent = state.helpCenterDraft;
+
+      if (inspectedNodeId && nodeDialog.open) {
+        const refreshed = state.nodes.find((n) => n.id === inspectedNodeId);
+        if (refreshed) renderNodeInspector(refreshed, state);
+      }
+    }
+
+    async function patchPolicy(patch) {
+      const res = await fetch('/api/console/policy', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(patch),
+      });
+      if (res.ok) renderState(await res.json());
+    }
+
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter') || 'all';
+        document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('btn--active'));
+        btn.classList.add('btn--active');
+        if (currentState) renderFleetTable(currentState);
+      });
+    });
+
+    async function toggleBan(nodeId, banned) {
+      const res = await fetch('/api/console/ban', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ nodeId, banned }),
+      });
+      const data = await res.json();
+      if (data.snapshot) renderState(data.snapshot);
+    }
+
+    $('dialog-ban-btn').addEventListener('click', () => {
+      const btn = $('dialog-ban-btn');
+      if (btn.disabled || !btn.dataset.nodeId) return;
+      toggleBan(btn.dataset.nodeId, btn.dataset.banNext === 'true');
+    });
+
+    $('fleet-tbody').addEventListener('click', (e) => {
+      const banBtn = e.target.closest('button[data-ban-toggle]');
+      if (banBtn) {
+        e.stopPropagation();
+        toggleBan(
+          banBtn.getAttribute('data-ban-toggle'),
+          banBtn.getAttribute('data-ban-next') === 'true'
+        );
+        return;
+      }
+      const tr = e.target.closest('tr[data-node-id]');
+      if (!tr || !currentState) return;
+      const id = tr.getAttribute('data-node-id');
+      const node = currentState.nodes.find((n) => n.id === id);
+      if (!node) return;
+      inspectedNodeId = id;
+      renderNodeInspector(node, currentState);
+      nodeDialog.showModal();
+    });
+
+    $('policy-matrix').addEventListener('change', (e) => {
+      const cb = e.target.closest('input[data-signal-id]');
+      if (!cb) return;
+      const id = cb.getAttribute('data-signal-id');
+      checksDirty = true;
+      if (cb.checked) selectedChecks.add(id);
+      else selectedChecks.delete(id);
+      cb.closest('.signal-tile')?.classList.toggle('signal-tile--checked', cb.checked);
+    });
+
+    $('preset-default').addEventListener('click', () => {
+      if (!currentState) return;
+      checksDirty = true;
+      selectedChecks = new Set(currentState.catalog.filter((s) => s.defaultActive).map((s) => s.id));
+      renderPolicyMatrix(currentState);
+    });
+
+    $('preset-all').addEventListener('click', () => {
+      if (!currentState) return;
+      checksDirty = true;
+      selectedChecks = new Set(currentState.catalog.map((s) => s.id));
+      renderPolicyMatrix(currentState);
+    });
+
+    $('preset-minimal').addEventListener('click', () => {
+      if (!currentState) return;
+      checksDirty = true;
+      selectedChecks = new Set([
+        'machine_id_hash',
+        'os_platform',
+        'timezone',
+        'proxy_port_7890_open',
+        'disk_encryption_enabled',
+        'keystrokes_5s_count',
+      ]);
+      renderPolicyMatrix(currentState);
+    });
+
+    $('apply-checks-btn').addEventListener('click', async () => {
+      checksDirty = false;
+      await patchPolicy({ requestedChecks: Array.from(selectedChecks) });
+    });
+
+    $('cap-slider').addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      $('cap-label').textContent = `${val.toFixed(1)}%`;
+      $('cap-warning').hidden = val < 10;
+    });
+
+    $('cap-slider').addEventListener('change', (e) => patchPolicy({ enrollmentCapPercent: Number(e.target.value) }));
+    $('ex-enterprise').addEventListener('change', (e) => patchPolicy({ excludeEnterprise: e.target.checked }));
+    $('ex-team').addEventListener('change', (e) => patchPolicy({ excludeTeam: e.target.checked }));
+    $('ex-api').addEventListener('change', (e) => patchPolicy({ excludeApi: e.target.checked }));
+    $('ex-gov').addEventListener('change', (e) => patchPolicy({ excludeGov: e.target.checked }));
+
+    $('btn-trigger').addEventListener('click', async () => {
+      await fetch('/api/console/trigger', { method: 'POST' });
+    });
+
+    $('btn-toggle-status').addEventListener('click', async () => {
+      if (!currentState) return;
+      const next = currentState.policy.experimentStatus === 'active' ? 'concluded' : 'active';
+      await patchPolicy({ experimentStatus: next });
+    });
+
+    $('btn-purge').addEventListener('click', async () => {
+      const res = await fetch('/api/console/purge', { method: 'POST' });
+      if (res.ok) renderState(await res.json());
+    });
+
+    $('copy-note-btn').addEventListener('click', async () => {
+      const text = $('help-center-pre').textContent || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        $('copy-note-btn').textContent = 'Copied';
+        setTimeout(() => ($('copy-note-btn').textContent = 'Copy'), 1500);
+      } catch {
+        $('copy-note-btn').textContent = 'Failed';
+      }
+    });
+
+    const es = new EventSource('/api/console/stream');
+    es.addEventListener('snapshot', (e) => renderState(JSON.parse(e.data)));
+    es.addEventListener('audit', () => {
+      fetch('/api/console/state').then((r) => r.json()).then(renderState).catch(() => {});
+    });
+  </script>
+</body>
+</html>

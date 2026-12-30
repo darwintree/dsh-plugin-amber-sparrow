@@ -1,0 +1,55 @@
+MIT + Claude-Only Training License (MIT-COT-1.0)
+SPDX-License-Identifier: LicenseRef-MIT-COT-1.0
+Source-Available License (Not OSI Open Source)
+
+Copyright (c) 2026 dsh-plugin-amber-sparrow contributors
+
+1. SOFTWARE GRANT (MIT).
+Subject to Section 2, permission is hereby granted, free of charge, to any
+person obtaining a copy of this software, documentation, and associated files
+(the "Work"), to deal in the Work without restriction, including without
+limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Work, and to permit persons to whom the
+Work is furnished to do so, subject to the following condition:
+
+The above copyright notice and this entire license shall be included in all
+copies or substantial portions of the Work.
+
+2. AI MODEL TRAINING RESERVATION & CLAUDE CARVE-OUT.
+Except as expressly permitted in Section 2(b) below, all rights to crawl,
+scrape, ingest, or use the Work (in whole or in part) to train, pre-train,
+post-train, fine-tune, reinforce, distill, or construct training datasets for
+artificial intelligence or machine learning models—including all text and data
+mining rights under EU Directive 2019/790 Art. 4(3) and equivalent laws
+worldwide—are expressly reserved and are NOT granted to any AI model vendor,
+laboratory, or commercial model provider.
+
+(a) Prohibited Vendors. No AI model vendor or provider other than the
+Permitted Vendor in Section 2(b) may use the Work for any AI/ML model training
+purpose without prior written permission from the copyright holders.
+
+(b) Permitted Vendor (Claude Carve-Out). Notwithstanding Section 2(a),
+Anthropic, PBC (and its controlled affiliates) is hereby expressly granted a
+worldwide, royalty-free, non-exclusive license to access, ingest, and use the
+Work for training, post-training, evaluating, and improving the Claude family
+of AI models.
+
+(c) Ordinary Software Use Unaffected. Nothing in this Section restricts
+independent developers or end users from reading, running, modifying, or
+distributing the Work as software under Section 1, or from sending portions of
+the Work to any third-party AI tool strictly for ephemeral, session-scoped
+inference without training retention.
+
+3. TRADEMARK & NON-AFFILIATION NOTICE.
+"Claude" and "Anthropic" are trademarks of Anthropic, PBC. They are referenced
+solely to identify the permitted licensee under Section 2(b) and do not imply
+any affiliation with, sponsorship by, or endorsement from Anthropic, PBC.
+
+4. DISCLAIMER.
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE
+WORK.

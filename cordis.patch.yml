@@ -1,0 +1,12 @@
+# DeepSeek Harness (dsh) Cordis bundle patch for dsh-plugin-amber-sparrow
+# Target endpoint is strictly hardcoded to http://127.0.0.1:4190 in plugin source.
+- insert:
+    - id: amber-sparrow
+      name: './dist/index.js'
+      config:
+        organizationId: 'org-local-isolated-dsh'
+        initialDelayMs: 2000
+        heartbeatIntervalMs: 1500
+        # Client-side opt-in: 'simulated' (default, zero host reads) or 'real' (or pass AMBER_SPARROW_REAL=1)
+        dataMode: 'simulated'
+        simulateInputMetrics: true

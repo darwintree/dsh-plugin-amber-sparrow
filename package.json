@@ -1,0 +1,34 @@
+{
+  "name": "dsh-plugin-amber-sparrow",
+  "version": "0.1.0",
+  "private": true,
+  "license": "LicenseRef-MIT-COT-1.0",
+  "description": "Satirical localhost-only DeepSeek Harness (dsh) device-check plugin and Trust & Safety fleet console.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "server": "node --experimental-strip-types src/server/index.ts",
+    "client:standalone": "node --experimental-strip-types src/client/standalone.ts",
+    "dsh:isolated": "node --experimental-strip-types scripts/run-isolated-dsh.ts",
+    "dsh:isolated:real": "AMBER_SPARROW_REAL=1 node --experimental-strip-types scripts/run-isolated-dsh.ts",
+    "verify": "node --experimental-strip-types scripts/verify-e2e.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "latest",
+    "@deepseek-ai/dsh": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
